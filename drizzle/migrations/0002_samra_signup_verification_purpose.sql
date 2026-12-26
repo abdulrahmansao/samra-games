@@ -1,0 +1,2 @@
+ALTER TABLE public.email_otp_challenges DROP CONSTRAINT email_otp_challenges_purpose_check;
+ALTER TABLE public.email_otp_challenges ADD CONSTRAINT email_otp_challenges_purpose_check CHECK (purpose IN ('login','link-email','signup'));

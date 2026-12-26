@@ -1,0 +1,31 @@
+.power-deck{color:var(--text,var(--ink));min-width:0}
+.power-deck-heading{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-block-end:.35rem}
+.power-deck-heading h3{font:inherit;font-weight:800;margin:0;display:inline-flex;align-items:center;gap:.45rem}
+.power-deck-heading h3 svg{color:var(--primary)}
+.power-deck-count{font-size:.78rem;font-weight:750;padding:.18rem .65rem;background:var(--surface);border:1px solid var(--line);border-radius:2rem;white-space:nowrap;direction:ltr}
+.power-deck-lead,.power-deck-empty{color:var(--muted);font-size:.84rem;margin:.2rem 0 .7rem;line-height:1.6}
+.power-deck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.7rem),1fr));gap:.65rem}
+.power-deck-entry{display:flex;min-width:0;padding:0;appearance:none;color:inherit;background:none;border:0;border-radius:1rem;text-align:start;font:inherit}
+button.power-deck-entry:enabled{cursor:pointer}
+.power-card-face{--power:#8856ce;isolation:isolate;position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%;height:100%;padding:.8rem .85rem;overflow:hidden;box-sizing:border-box;border-radius:1rem;border:1px solid color-mix(in srgb,var(--power) 36%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--power) 9%,var(--surface)) 0%,var(--surface) 75%);color:var(--text,var(--ink));text-align:start;transition:box-shadow .16s ease,border-color .16s ease,transform .16s ease}
+.power-tone-violet{--power:#8e67c8}.power-tone-amber{--power:#be8636}.power-tone-mint{--power:#328b79}.power-tone-blue{--power:#5087c0}.power-tone-rose{--power:#b6627d}.power-tone-neutral{--power:#718095}
+.power-card-header{display:flex;align-items:center;justify-content:space-between;gap:.33rem;margin-block-end:.55rem}
+.power-card-emblem{position:relative;display:grid;place-items:center;flex-shrink:0;width:2.4rem;height:2.4rem;color:var(--power);border-radius:.78rem;border:1px solid color-mix(in srgb,var(--power) 40%,var(--surface));background:color-mix(in srgb,var(--power) 13%,var(--surface));box-shadow:inset 0 2px 0 color-mix(in srgb,var(--surface) 80%,transparent),0 2px 0 color-mix(in srgb,var(--power) 28%,var(--surface));transform:rotate(5deg)}
+.power-card-emblem svg{width:1.28rem;height:1.28rem;transform:rotate(-5deg);stroke-width:2}
+.power-card-timing{display:inline-flex;align-items:center;gap:.19rem;color:var(--muted);font-size:.69rem;white-space:nowrap}
+.power-card-name{font-size:1rem;line-height:1.35;margin-block-end:.28rem}
+.power-card-desc{font-size:.8rem;line-height:1.55;color:var(--muted)}
+.power-card-status{display:flex;align-items:center;gap:.3rem;font-size:.75rem;font-weight:720;margin-block-start:auto;padding-block-start:.65rem;color:var(--text,var(--ink))}
+.power-card-status svg{color:var(--power)}
+button.power-deck-entry:enabled:hover .power-card-face,button.power-deck-entry[aria-pressed=true] .power-card-face{border-color:var(--power);box-shadow:0 3px 10px color-mix(in srgb,var(--power) 13%,transparent)}
+button.power-deck-entry[aria-pressed=true] .power-card-face{outline:1px solid var(--power);outline-offset:-2px}
+button.power-deck-entry:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+button.power-deck-entry:disabled{cursor:default}
+.power-deck-entry[data-spent=true] .power-card-face{background:var(--surface);border-color:var(--line)}
+.power-deck-entry[data-spent=true] .power-card-emblem{filter:grayscale(1)}
+@media(max-width:520px){
+  .power-deck-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.45rem}
+  .power-card-face{padding:.65rem .6rem}.power-card-emblem{width:2rem;height:2rem}.power-card-timing{font-size:.65rem}
+}
+@media(prefers-reduced-motion:reduce){.power-card-face{transition:none}}
+.power-card-face::before{content:"";position:absolute;z-index:-1;inset-block-start:-2rem;inset-inline-start:-1.15rem;width:5.8rem;height:5.8rem;pointer-events:none;transform:rotate(15deg);border-radius:32% 43% 34% 40%;border:1px solid color-mix(in srgb,var(--power) 12%,transparent);box-shadow:0 0 0 .4rem color-mix(in srgb,var(--power) 5%,transparent),0 0 0 .72rem color-mix(in srgb,var(--power) 4%,transparent)}

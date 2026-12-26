@@ -1,0 +1,7 @@
+.game-art.guess-cover{background:#332a4d;display:grid;place-items:center;overflow:hidden}
+.gi-art.guess-illustration{position:relative;width:100%;max-width:420px;aspect-ratio:1.6;isolation:isolate}
+.guess-illustration>svg{display:block;width:100%;height:100%;overflow:visible}
+.guess-cover .gi-art.guess-illustration{width:100%;max-width:360px;aspect-ratio:1.6}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.guess-drawn-picture,.guess-drawn-mystery{transition:translate .4s cubic-bezier(.2,.7,.2,1),rotate .4s;transform-origin:50% 50%}.game-card:hover .guess-drawn-picture{translate:-5px -4px;rotate:-3deg}.game-card:hover .guess-drawn-mystery{translate:5px -3px;rotate:3deg}.game-card:hover .guess-drawn-sparks{animation:guess-cover-spark .7s ease-in-out}}
+@keyframes guess-cover-spark{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.guess-illustration *{animation:none!important;transition:none!important}}

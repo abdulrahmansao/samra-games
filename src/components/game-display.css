@@ -1,0 +1,42 @@
+.game-display-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(1244px,calc(100% - 56px));margin:18px auto 0;padding:10px 12px;color:var(--text);border:1px solid var(--line);border-radius:17px;background:var(--surface);position:relative;isolation:isolate}
+.game-display-caption{display:inline-flex;align-items:center;gap:8px;padding-inline:6px;color:var(--muted);font-size:12px;white-space:nowrap}
+.game-display-caption>svg{color:var(--primary)}
+.game-display-caption i{width:5px;height:5px;border-radius:50%;background:#7fb797;margin-inline-start:2px}
+.game-display-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+.game-display-toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:7px 13px;border:1px solid transparent;border-radius:11px;background:var(--bg);color:inherit;font:inherit;font-size:12px;font-weight:600;line-height:1.4;touch-action:manipulation;cursor:pointer;white-space:nowrap;transition:transform .16s ease,background-color .16s ease,border-color .16s ease}
+.game-display-toolbar button:hover:not(:disabled){background:var(--soft);border-color:color-mix(in srgb,var(--primary) 35%,var(--line));color:var(--primary);transform:translateY(-1px)}
+.game-display-toolbar button:active:not(:disabled){transform:translateY(1px)}
+.game-display-toolbar button:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.game-display-toolbar button:disabled{opacity:.5;cursor:default}
+.game-display-toolbar .game-play-control{background:var(--primary);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--primary) 70%,#342355)}
+.game-display-toolbar .game-play-control:hover:not(:disabled){background:color-mix(in srgb,var(--primary) 92%,#fff);color:#fff;border-color:transparent}
+.game-control-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.game-display-toolbar .game-play-control .game-control-icon{padding-inline-end:7px;margin-inline-end:1px;border-inline-end:1px solid #fff4}
+.game-display-toolbar .game-guide-control{background:var(--soft);color:var(--primary)}
+.game-display-toolbar .game-sound-control{border-color:var(--line)}
+.game-display-toolbar .game-sound-control[aria-pressed=true]{background:var(--soft);color:var(--primary)}
+.game-display-notice{position:absolute;inset-block-start:calc(100% + 5px);inset-inline-end:12px;max-width:calc(100vw - 32px);padding:6px 10px;border-radius:8px;font-size:11px;text-align:end;color:var(--muted);background:var(--surface);border:1px solid var(--line);z-index:2}
+/* Full display is a viewport canvas; the small floating dock never reserves a header row. */
+.platform.game-focused{min-height:100svh;min-height:100dvh;padding:0;background:var(--bg)}
+.game-focused>.site-header,.game-focused>.site-footer,.game-focused>.mobile-nav{display:none!important}
+.game-focused>.game-display-toolbar{position:fixed;z-index:80;inset-block-start:auto;inset-block-end:max(12px,env(safe-area-inset-bottom,0px));inset-inline-end:max(12px,env(safe-area-inset-right,0px));width:auto;max-width:calc(100vw - 24px);margin:0;padding:5px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 8px 32px #0002;backdrop-filter:blur(16px);box-sizing:border-box;gap:5px}
+.game-focused>.game-display-toolbar.is-expanded{flex-wrap:wrap;justify-content:flex-end}
+.game-focused .game-display-caption{display:none}
+.game-display-dock{display:flex;align-items:center;gap:3px;flex:none}
+.game-display-toolbar .game-display-dock button{width:38px;min-height:38px;padding:0;background:transparent;border-radius:11px}
+.game-display-toolbar .game-display-dock button:first-child{color:var(--primary);background:var(--soft)}
+.game-focused>.play-container{box-sizing:border-box;width:100%;max-width:none;min-height:100svh;min-height:100dvh;padding: max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(74px,calc(62px + env(safe-area-inset-bottom,0px))) max(12px,env(safe-area-inset-left,0px));margin:0}
+.game-focused>.play-container>*,.game-focused .jr-shell,.game-focused .mafia-online,.game-focused .crime-game{max-width:none;width:100%;margin-inline:0;box-sizing:border-box}
+.game-focused>.play-container>:is(.jr-shell,.mf-shell,.crime-game,.letters-game,.tq-shell,.hv-game,.sf-shell,.gi-shell,.wd-game,.lm-game){min-height:calc(100dvh - 84px)}
+.game-focused>.lr-page,.game-focused.actor-display>.wd-private-page{box-sizing:border-box;width:100%;max-width:none;min-height:100dvh;margin:0;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(74px,calc(62px + env(safe-area-inset-bottom,0px))) max(16px,env(safe-area-inset-left,0px))}
+.game-focused .game-display-notice{inset-block-start:auto;inset-block-end:calc(100% + 8px);inset-inline-end:0;text-align:center}
+.game-focused .game-display-actions{width:auto;flex-wrap:wrap}
+.game-focused .audio-pop{inset-block-start:auto;inset-block-end:calc(100% + 12px)}
+.platform.actor-display{min-height:100svh}
+.actor-display:not(.game-focused)>.game-display-toolbar{margin-block-end:10px}
+@media(min-width:1800px){.game-focused>.play-container{padding-inline:24px}.game-focused .game-display-toolbar button{font-size:14px}}
+@media(max-width:760px){.game-display-toolbar{width:calc(100% - 24px);margin-top:12px;padding:7px;gap:6px;border-radius:15px}.game-display-caption{display:none}.game-display-actions{width:100%;justify-content:stretch;gap:6px}.game-display-toolbar button{min-height:40px;padding:7px 9px;font-size:11px;gap:5px}.game-display-toolbar .game-play-control{flex:1}.game-display-toolbar .game-guide-control{flex:none}.game-display-toolbar .game-sound-control{flex:none}.game-focused>.game-display-toolbar{max-width:calc(100vw - 20px);inset-inline-end:max(10px,env(safe-area-inset-right,0px))}.game-focused>.play-container{padding-inline:max(8px,env(safe-area-inset-left,0px))}.game-focused .game-display-actions{justify-content:flex-end}}
+@media(max-width:380px){.game-display-toolbar .game-play-control .game-control-icon{padding-inline-end:0;margin-inline-end:0;border:0}.game-display-toolbar .game-guide-control>span:last-child{display:none}.game-display-toolbar .game-guide-control{width:38px;padding:7px}.game-display-toolbar button{font-size:11px}}
+@media(orientation:landscape) and (max-height:500px){.game-focused>.play-container{padding-block-start:env(safe-area-inset-top,0px)}.game-focused>.game-display-toolbar{inset-block-end:max(7px,env(safe-area-inset-bottom,0px));padding:3px}}
+@media(prefers-reduced-motion:reduce){.game-display-toolbar *{transition:none!important}}
+.game-display-toolbar .screen-connect button{font-size:13px}.game-display-toolbar .screen-connect .screen-close{position:absolute;padding:8px;min-height:0}

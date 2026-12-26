@@ -1,0 +1,30 @@
+.mf-art{--mf-role-accent:#b3c9ae;display:block;isolation:isolate;overflow:hidden;position:relative;aspect-ratio:3/4;background:#26362c;border:1px solid #dac99b45;border-radius:.8rem}
+.mf-art-mafia{--mf-role-accent:#d8a593;background:#442c2b}.mf-art-doctor{--mf-role-accent:#98d5c0;background:#193a39}.mf-art-detective{--mf-role-accent:#b2c3e5;background:#212f42}.mf-art-citizen{--mf-role-accent:#e5c485;background:#45391f}
+.mf-art .mf-art-back{position:absolute;left:34%;top:39%;width:32%;height:24%;color:var(--mf-role-accent)}
+.mf-art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.mf-art-private{width:min(100%,175px);margin:0 auto 12px;box-shadow:0 8px 22px #0004}
+.mf-art-thumb{width:34px;height:43px;flex-shrink:0;border-radius:6px}
+.mf-art-guide{height:100%;width:100%;border:0;border-radius:inherit}
+.mf-cast{align-items:center;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,.75vw,10px);padding:10px 3px 13px}
+.mf-cast-card{position:relative;margin:0;overflow:hidden;isolation:isolate;border-radius:10px;border:1px solid #ccbd9159;box-shadow:0 5px 13px #0005;aspect-ratio:.65}
+.mf-cast-card:nth-child(odd){transform:translateY(-4px)}
+.mf-cast-card:nth-child(even){transform:translateY(4px)}
+.mf-cast-card figcaption{position:absolute;inset:auto 0 0;text-align:center;padding:25% .1rem .3rem;background:linear-gradient(0deg,#101315f2,#10131591 42%,transparent);color:#fff2d6;font-size:clamp(10px,1.45vw,16px);font-weight:700;line-height:1.45}
+.mf-role .mf-art-private{width:min(100%,165px)}
+.mf-results>div,.crime-final-roles>div{align-items:center}
+.mf-room .mf-results .mf-art-thumb{margin:0}
+.mf-entry .mf-nav button,.mf-room .mf-nav button{min-height:44px}
+@media(max-width:760px){
+  .mf-hero>.mf-cast{max-width:410px;width:100%;justify-self:center;margin-top:-2px}
+  .mf-art-private{width:min(100%,148px)}.mf-cast-card figcaption{font-size:12px}
+  .crime-intro .mf-cast{max-width:390px;margin-inline:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+  .mf-cast-card{animation:mf-file-in .45s backwards cubic-bezier(.2,.7,.2,1)}
+  .mf-cast-card:nth-child(2){animation-delay:.05s}.mf-cast-card:nth-child(3){animation-delay:.1s}.mf-cast-card:nth-child(4){animation-delay:.15s}
+  .mf-art-private{animation:mf-portrait-in .32s ease-out}
+  @keyframes mf-file-in{from{opacity:0;translate:0 9px;rotate:-2deg}to{opacity:1;translate:0 0;rotate:0deg}}
+  @keyframes mf-portrait-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+  .mf-primary,.mf-secondary,.crime-button{transition:transform .16s ease,background-color .16s ease}
+  .mf-primary:active:not(:disabled),.mf-secondary:active:not(:disabled),.crime-button:active:not(:disabled){transform:scale(.98)}
+}

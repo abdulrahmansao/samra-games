@@ -1,0 +1,34 @@
+.shared-screen{--question-scale:1}
+.shared-screen .screen-stage .screen-question{font-size:clamp(calc(28px * var(--question-scale)),calc(3.7vw * var(--question-scale)),calc(76px * var(--question-scale)));text-shadow:none}
+.shared-screen .screen-stage .screen-question.is-long{font-size:clamp(calc(24px * var(--question-scale)),calc(2.8vw * var(--question-scale)),calc(54px * var(--question-scale)))}
+.shared-screen[data-screen-theme=light]{color:#302d3b;--text:#302d3b;--primary:#7654cf;--surface:#fff;--line:#e4dfeb;--muted:#6f697e;--bg:#f8f7fb;--soft:#efebf7;background:radial-gradient(ellipse at 90% 0%,#e9e2f67a,transparent 48%),#f8f7fb}
+.shared-screen[data-screen-theme=light] :is(.screen-stage,.screen-quiz-board,.screen-wait>section){background:#fff;border-color:var(--line);box-shadow:0 8px 30px #4b326207}
+.shared-screen[data-screen-theme=light] :is(.screen-toolbar button,.screen-toolbar a,.screen-menu-close,.screen-keypad button){background:#fff;border-color:var(--line);color:var(--text)}
+.shared-screen[data-screen-theme=light] :is(.screen-status>span,.screen-stage-meta>span){background:#eeE8fa;border-color:#ded3f1;color:#6745ac}
+.shared-screen[data-screen-theme=light] .screen-scores article{background:#fff;border-color:var(--line);border-inline-start:5px solid var(--team-color);box-shadow:none}
+.shared-screen[data-screen-theme=light] .screen-scores article[data-current]{background:color-mix(in srgb,var(--team-color) 7%,white);border-color:color-mix(in srgb,var(--team-color) 35%,white)}
+.shared-screen[data-screen-theme=light] .screen-scores strong{color:var(--text)}
+.shared-screen[data-screen-theme=light] :is(.screen-stage .screen-question,.screen-stage .win-stage,.screen-stage-meta>b){color:var(--text)}
+.shared-screen[data-screen-theme=light] :is(.screen-quiet,.screen-stage-meta,.screen-scores span small,.screen-quiz-heading>span,.screen-wait p,.screen-wait small,.screen-session-menu>small,.screen-stage .win-stage p,.screen-revealed-images small){color:var(--muted)}
+.shared-screen[data-screen-theme=light] .screen-quiet>svg{color:var(--primary)}
+.shared-screen[data-screen-theme=light] .screen-timer{background:#e8f4ee;border-color:#bfdecc;color:#315f49}.shared-screen[data-screen-theme=light] .screen-timer small{color:#4d725d}.shared-screen[data-screen-theme=light] .screen-timer.ended{background:#fbeaec;border-color:#edbac0;color:#9e3846}
+.shared-screen[data-screen-theme=light] .screen-choices>div{border-color:#e4dfeb;background:#faf9fc}.shared-screen[data-screen-theme=light] .screen-choices b{background:#ede7f7;color:#7654cf}
+.shared-screen[data-screen-theme=light] .screen-answer{background:#eaf5ee;border-color:#bddbc7;color:#2a5f42}.shared-screen[data-screen-theme=light] .screen-answer small{color:#4b795e}
+.shared-screen[data-screen-theme=light] :is(.screen-members span,.screen-responses article,.screen-board>div,.screen-revealed-images figure){background:#fff;border-color:var(--line)}
+.shared-screen[data-screen-theme=light] .screen-board>div.owned{background:var(--cell-color)}
+.shared-screen[data-screen-theme=light] .screen-error{background:#fcf0f2;color:#923b4b;border-color:#ebc6cf}
+.shared-screen[data-screen-theme=light] .screen-session-menu{background:#f8f7fb;border-color:var(--line);color:var(--text)}
+.shared-screen[data-screen-theme=light] :is(.screen-session-menu input,.screen-wait input){background:#fff;color:var(--text);border-color:#b5a4cf}
+.shared-screen[data-screen-theme=light] :is(.screen-session-menu a,.screen-wait a){color:var(--primary)}
+.shared-screen[data-screen-theme=light] .screen-board-wrap .hv-hex polygon{stroke:#f8f7fb}
+.screen-appearance{position:fixed;inset-inline-end:24px;top:88px;z-index:900;width:min(350px,calc(100vw - 32px));max-height:calc(100dvh - 112px);overflow:auto;padding:22px;border-radius:22px;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 18px 70px #251d4b30;box-sizing:border-box;text-align:start}
+.screen-appearance header,.screen-appearance header strong{display:flex;align-items:center;gap:9px;justify-content:space-between}.screen-appearance header{margin-bottom:18px}.screen-appearance header strong{font-size:17px}
+.screen-appearance button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 11px;border-radius:11px;background:var(--bg);border:1px solid var(--line);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.screen-appearance button[aria-pressed=true]{background:color-mix(in srgb,var(--primary) 13%,var(--surface));border-color:var(--primary);color:var(--primary)}
+.screen-appearance fieldset{border:0;padding:0;margin:0 0 20px}.screen-appearance legend{font-size:13px;font-weight:700;margin-bottom:9px}.screen-appearance fieldset>div{display:flex;gap:6px}.screen-appearance fieldset button{flex:1}.screen-display-toggles{display:flex;flex-wrap:wrap;gap:7px}
+.shared-screen .screen-appearance footer{font-size:11px;justify-content:space-between;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.shared-screen[data-layout=question].has-question .screen-main-grid.has-board{grid-template-columns:1fr}.shared-screen[data-layout=question].has-question .screen-board-wrap{display:none}
+.shared-screen[data-layout=board] .screen-main-grid.has-board{grid-template-columns:minmax(250px,.6fr) minmax(0,1.4fr)}
+.shared-screen[data-motion=off] *,.shared-screen[data-motion=off] *::before,.shared-screen[data-motion=off] *::after{animation:none!important;transition:none!important}
+@media(max-width:700px){.screen-toolbar{flex-wrap:wrap}.screen-header-end{justify-content:flex-start}.screen-toolbar button,.screen-toolbar a{font-size:11px}.shared-screen[data-layout=board] .screen-main-grid.has-board{grid-template-columns:1fr}.shared-screen[data-layout=board] .screen-board-wrap{grid-row:1}.screen-appearance{top:72px;inset-inline-end:16px}.screen-wait{padding-top:125px}.screen-scores{flex-wrap:wrap}.screen-scores article{flex-basis:35%}.screen-members span{padding:7px 11px}}
+@media(min-width:1400px){.shared-screen{padding:26px 42px}.screen-stage{min-height:48dvh}.screen-scores article{padding:16px 25px}.screen-board-wrap{padding:16px}}

@@ -1,0 +1,49 @@
+'use client';
+import {useState} from 'react';
+import {useNavigate} from '@tanstack/react-router';
+import {sessionTarget} from '@/lib/session-links';
+import {ArrowLeft,ArrowRight,CarFront,Music2,Clock3,Bird,CakeSlice,Camera,Check,Flag,Image as ImageIcon,Landmark,LockKeyhole,MessagesSquare,PawPrint,ScanFace,Settings2,Shapes,ShieldCheck,Smartphone,Sparkles,Trophy,UsersRound,Utensils} from 'lucide-react';
+import {createRoom} from '@/lib/room-client';
+import {getGuessCatalog,GUESS_DIFFICULTIES,GUESS_ROUND_LIMITS,GUESS_TURN_SECONDS,GUESS_STRIKE_LIMITS,guessDifficultyCount,guessDifficultyLabels,type GuessDifficultyFilter,type GuessHostMode} from '@/lib/guess-content';
+import {arabicNumber,type GameProps} from '@/lib/types';
+import GuessArt from './GuessArt';
+import './guess.css';
+import './guess-interactive.css';
+
+const categoryIcons:Record<string,typeof ImageIcon>={CarFront,Music2,Trophy,PawPrint,Utensils,Flag,Landmark,Shapes,ScanFace,Bird,CakeSlice,Camera,Image:ImageIcon};
+export default function GuessGame({config,onExit,playerName=''}:GameProps&{playerName?:string}){
+  const navigate=useNavigate();
+  const catalog=getGuessCatalog(config.settings).filter(c=>c.enabled&&c.cardCount>=2);
+  const [selected,setSelected]=useState(catalog[0]?.id??''),[hostName,setHostName]=useState(playerName.trim()||'المضيف'),[title,setTitle]=useState('');
+  const [hostMode,setHostMode]=useState<GuessHostMode>(config.settings.hostMode==='host-only'?'host-only':'play');
+  const [difficulty,setDifficulty]=useState<GuessDifficultyFilter>(()=>{const level=config.settings.difficulty as GuessDifficultyFilter;return catalog[0]&&(level==='all'||GUESS_DIFFICULTIES.includes(level as never))&&guessDifficultyCount(catalog[0],level)>=2?level:'all';});
+  const [roundLimit,setRoundLimit]=useState(GUESS_ROUND_LIMITS.includes(config.settings.roundLimit as never)?Number(config.settings.roundLimit):3);
+  const [turnSeconds,setTurnSeconds]=useState(GUESS_TURN_SECONDS.includes(config.settings.turnSeconds as never)?Number(config.settings.turnSeconds):30);
+  const [strikeLimit,setStrikeLimit]=useState(GUESS_STRIKE_LIMITS.includes(config.settings.strikeLimit as never)?Number(config.settings.strikeLimit):3);
+  const [busy,setBusy]=useState(false),[error,setError]=useState('');
+  const category=catalog.find(c=>c.id===selected);
+  const availableCards=category?guessDifficultyCount(category,difficulty):0;
+  async function create(event:React.FormEvent){
+    event.preventDefault();if(busy||!category||availableCards<2)return;setBusy(true);setError('');
+    try{const code=await createRoom('guess',config.id,{categoryId:selected,hostName:hostName.trim(),hostMode,difficulty,roundLimit,turnSeconds,strikeLimit,title:title.trim()||config.title});await navigate(sessionTarget(code));}
+    catch(e){setError(e instanceof Error?e.message:'تعذّر فتح التحدي. حاول مرة ثانية.');}finally{setBusy(false);}
+  }
+  return <section className="gi-shell gi-setup" dir="rtl">
+    <nav className="gi-nav"><button type="button" onClick={onExit}><ArrowRight size={17}/>كل الألعاب</button><span><Smartphone size={15}/>جوّال لكل لاعب… والمضيف يختار دوره</span></nav>
+    <header className="gi-hero"><div><span className="gi-kicker"><Sparkles size={16}/>صورة، سؤال… ولحظة اكتشاف</span><h1>{config.title}</h1><p>{hostMode==='host-only'?'صورة سرّية لكل لاعب، والحماس بإدارتك.':'أنت تعرف صورتك، وهو يعرف صورته.'}<br/>مين يسأل السؤال الصح… ويعرفها أول؟</p><div className="gi-meta"><span><UsersRound size={16}/>لاعب ضد لاعب</span><span><LockKeyhole size={16}/>بطاقتان سرّيتان</span></div></div><GuessArt/></header>
+    <div className="gi-how-strip"><span><b>١</b>اختاروا مجالًا</span><ArrowLeft size={16}/><span><b>٢</b>اسألوا نعم أو لا</span><ArrowLeft size={16}/><span><b>٣</b>خمّنها قبل خصمك</span></div>
+    <form className="gi-setup-form" onSubmit={create}>
+      <section className="gi-panel"><div className="gi-section-head"><div><span className="gi-overline">١ · دورك في اللمّة</span><h2>تتحدّى… أو تدير التحدّي؟</h2><p>الصلاحيات واضحة، والبطاقات تبقى عند أصحابها.</p></div></div><div className="gi-role-options" role="group" aria-label="دور المضيف">{([{id:'play',title:'ألعب وأدير',description:'أنت ومنافس واحد، والنتيجة تُحسب تلقائيًا.',Icon:UsersRound},{id:'host-only',title:'أدير فقط',description:'استقبل لاعبين آخرين، وركّز على إدارة التحدي.',Icon:ShieldCheck}] as const).map(({id,title,description,Icon})=><button key={id} type="button" aria-pressed={hostMode===id} className={hostMode===id?'is-selected':''} onClick={()=>setHostMode(id)}><Icon size={24}/><span><b>{title}</b><small>{description}</small></span>{hostMode===id&&<Check size={18}/>}</button>)}</div></section>
+      <section className="gi-panel"><div className="gi-section-head"><div><span className="gi-overline">٢ · اختاروا التحدي</span><h2>في أي مجال نتنافس؟</h2><p>صورة عشوائية جاهزة، أو يختار كل لاعب صورته من جواله.</p></div><span className="gi-pill"><ImageIcon size={15}/>{arabicNumber(catalog.length)} مجالات</span></div>
+        <div className="gi-category-grid">{catalog.map(c=>{const Icon=categoryIcons[c.icon]??ImageIcon;return <button type="button" key={c.id} aria-pressed={selected===c.id} onClick={()=>{setSelected(c.id);if(guessDifficultyCount(c,difficulty)<2)setDifficulty('all');}} className={'gi-category '+(selected===c.id?'is-selected':'')} style={{'--gi-category':c.color} as React.CSSProperties}><span className={"gi-category-picture gi-cover-collage "+(c.coverImageUrl||!c.previewImages||c.previewImages.length<3?"gi-cover-single":"")}>{c.coverImageUrl||!c.previewImages||c.previewImages.length<3?(c.previewImageUrl?<img src={c.previewImageUrl} alt="" loading="lazy" decoding="async"/>:<Icon size={49} strokeWidth={1.3}/>):c.previewImages.slice(0,3).map(url=><img key={url} src={url} alt="" loading="lazy" decoding="async"/>)}<span className="gi-category-symbol"><Icon size={17}/></span><span className="gi-select-mark">{selected===c.id&&<Check size={15}/>}</span></span><span className="gi-category-copy"><b>{c.name}</b><small>{arabicNumber(c.cardCount)} صورة</small></span></button>;})}</div>
+        {!catalog.length&&<p className="gi-empty">لا توجد فئة جاهزة الآن. يستطيع الأدمن تفعيل فئة وإضافة صورتين على الأقل.</p>}
+      </section>
+      <section className="gi-panel gi-options-panel"><div><span className="gi-overline">٣ · الصعوبة</span><h2>على قدّ خبرتكم</h2><div className="gi-level-options" role="group" aria-label="مستوى الصعوبة">{(['all',...GUESS_DIFFICULTIES] as const).map(level=>{const count=category?guessDifficultyCount(category,level):0;return <button key={level} type="button" aria-pressed={difficulty===level} disabled={count<2} onClick={()=>setDifficulty(level)} className={difficulty===level?'is-selected':''}><b>{guessDifficultyLabels[level]}</b><small>{count>=2?arabicNumber(count)+' صور':'غير متاح في هذا المجال'}</small></button>;})}</div><p className="gi-note">{arabicNumber(availableCards)} صورة مناسبة. المستوى يحدد الصور المسحوبة فعلًا، ويمكن للأدمن تعديل تصنيف كل صورة.</p></div><div><span className="gi-overline">٤ · طول السهرة</span><h2>كم جولة تلعبون؟</h2><div className="gi-round-options" role="group" aria-label="عدد الجولات">{GUESS_ROUND_LIMITS.map(count=><button type="button" key={count} aria-pressed={roundLimit===count} className={roundLimit===count?'is-selected':''} onClick={()=>setRoundLimit(count)}><b>{arabicNumber(count)}</b><small>{count===1?'جولة':'جولات'}</small></button>)}</div><p className="gi-note">كل جولة بصورتين جديدتين قدر المتاح، وبعد آخر جولة تكتمل السلسلة.</p></div></section>
+      <section className="gi-panel gi-quick-rules"><div><span className="gi-overline">وقت لكل طرف</span><h2>كم ثانية للسؤال؟</h2><div className="gi-round-options" role="group" aria-label="وقت السؤال">{GUESS_TURN_SECONDS.map(seconds=><button type="button" key={seconds} aria-pressed={turnSeconds===seconds} className={turnSeconds===seconds?'is-selected':''} onClick={()=>setTurnSeconds(seconds)}><b>{arabicNumber(seconds)}</b><small>ثانية</small></button>)}</div><p>ينتقل الدور بعد الإجابة أو انتهاء الوقت. الوقت ينضبط من الخادم.</p></div><div><span className="gi-overline">كل تخمين له حساب</span><h2>كم إخفاق قبل الخسارة؟</h2><div className="gi-round-options" role="group" aria-label="حد الإخفاقات">{GUESS_STRIKE_LIMITS.map(count=><button type="button" key={count} aria-pressed={strikeLimit===count} className={strikeLimit===count?'is-selected':''} onClick={()=>setStrikeLimit(count)}><b>{arabicNumber(count)}</b><small>{count===1?'إخفاق':'إخفاقات'}</small></button>)}</div><p>نحسب التخمين المكتوب تلقائيًا. لكل لاعب سكيب واحد طوال التحدي لتبديل الصورة التي يحاول معرفتها.</p></div></section>
+      <section className="gi-panel gi-launch"><div><span className="gi-overline">جاهزين؟</span><h2>افتحوا باب التحدّي</h2><p>{hostMode==='host-only'?'أنت تدير فقط. شارك الرمز مع لاعبين اثنين؛ لا تُعرض لك بطاقاتهما قبل النتيجة.':'أنت اللاعب الأول. افتح الغرفة وشارك رمزها مع منافسك.'}</p></div><details className="gi-extra-options"><summary><Settings2 size={17}/>اسم الجلسة واسمك</summary><div className="gi-fields">{hostMode==='play'&&<label className="gi-field"><span>اسمك في التحدي</span><input maxLength={32} required autoComplete="nickname" value={hostName} onChange={e=>setHostName(e.target.value)} placeholder="اسمك بين أصحابك"/></label>}<label className="gi-field"><span>اسم الجلسة <small>اختياري</small></span><input maxLength={80} value={title} onChange={e=>setTitle(e.target.value)} placeholder="مثل: تحدّي الجمعة"/></label></div></details>
+        {error&&<p role="alert" className="gi-error">{error}</p>}
+        <div className="gi-launch-bottom"><span><Clock3 size={16}/>{arabicNumber(turnSeconds)} ثانية للدور · سكيب واحد لكل لاعب</span><button className="gi-primary" disabled={busy||!category||availableCards<2||(hostMode==='play'&&!hostName.trim())}>{busy?'نجهّز التحدي…':'افتح التحدي'}<ArrowLeft size={18}/></button></div>
+      </section>
+    </form>
+  </section>;
+}

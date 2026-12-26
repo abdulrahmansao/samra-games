@@ -1,0 +1,53 @@
+.hero-features-link{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--primary);margin-top:16px;padding:5px 0;border-bottom:1px dashed color-mix(in srgb,var(--primary) 30%,transparent)}
+.home-experience .hero-help-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:360px;margin-top:18px}
+.home-experience .home-help-button{display:flex;justify-content:flex-start;gap:10px;min-width:0;height:auto;min-height:52px;padding:7px 12px;margin:0;border:1px solid color-mix(in srgb,var(--home-outline) 20%,transparent);border-radius:8px;background:var(--home-paper);color:var(--home-ink);font-size:14px;font-weight:700;white-space:normal;text-align:start}
+.home-experience .home-help-icon{display:grid;place-items:center;position:relative;flex:0 0 32px;width:32px;height:32px;border-radius:8px;background:var(--primary);color:var(--primary-foreground)}
+.home-experience .guide-help-icon{background:var(--soft);color:var(--primary)}
+.home-experience .home-help-icon svg{width:20px;height:20px}
+.home-experience .home-help-button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .home-experience[data-motion=on] .home-help-button{transition:transform .18s ease,border-color .18s ease}
+ .home-experience[data-motion=on] .home-help-button:hover{transform:translateY(-2px);border-color:var(--primary)}
+ .home-experience[data-motion=on] .home-help-button:active{transform:scale(.98)}
+}
+.home-experience[data-motion=off] .home-help-button{transition:none;transform:none}
+.site-header .main-nav{margin-inline-start:25px;gap:24px}
+@media(prefers-reduced-motion:no-preference){
+  .samra-motion [data-reveal]{transition:opacity .55s ease,translate .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+  .samra-motion [data-reveal=pending]{opacity:0;translate:0 22px}
+  .samra-motion [data-reveal=visible]{opacity:1;translate:none}
+  .samra-motion [data-reveal]:focus-within{opacity:1;translate:none;transition:none}
+  .samra-motion .sf-grid>[data-reveal]:nth-child(2n),.samra-motion .how-steps>[data-reveal]:nth-child(2){--reveal-delay:70ms}
+  .samra-motion .sf-grid>[data-reveal]:nth-child(2n+3),.samra-motion .how-steps>[data-reveal]:nth-child(3){--reveal-delay:130ms}
+  .samra-motion .hero-copy>*{animation:samra-arrive .65s cubic-bezier(.2,.7,.2,1) both}
+  .samra-motion .hero-copy>h1{animation-delay:60ms}.samra-motion .hero-copy>p{animation-delay:120ms}.samra-motion .hero-buttons{animation-delay:180ms}.samra-motion .hero-note{animation-delay:240ms}
+  .samra-motion .hero-visual{animation:samra-art-arrive .8s cubic-bezier(.2,.7,.2,1) both}
+  .samra-motion .hero-disc{animation:samra-float 4.5s .8s ease-in-out 1}
+  .samra-motion .visual-star{animation:samra-twinkle 2s .8s ease-in-out 2}.samra-motion .star-two{animation-delay:1.1s}
+  .samra-motion .hero-doodle{animation:samra-doodle 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
+  .samra-motion .floating-label{animation:samra-label 4s 1s ease-in-out 1}
+  .samra-motion .game-card{transition:opacity .5s,translate .5s,transform .25s,box-shadow .25s,border-color .25s}
+  .samra-motion .start-game svg,.samra-motion .button svg,.hero-features-link svg{transition:translate .22s}
+  .samra-motion .favorite-button.favorited svg{animation:samra-heart .32s ease-out}
+  .samra-motion .sf-card[data-reveal=visible] .sf-podium-art>span{animation:samra-podium .65s .15s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom}
+  .samra-motion .sf-card[data-reveal=visible] .sf-join-art>b{animation:samra-heart .4s .45s ease-out both}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .samra-motion .game-card:hover{border-color:color-mix(in srgb,var(--primary) 30%,var(--line));box-shadow:0 15px 35px #53357712}
+  .samra-motion .game-card:hover .start-game svg{translate:-4px -2px}
+  .samra-motion .button:hover svg,.hero-features-link:hover svg{translate:-3px 0}
+  .samra-motion .button:active,.samra-motion .start-game:active{transform:translateY(1px) scale(.99)}
+  .samra-motion .hero-note:hover .avatar-stack span{translate:0 -3px}.avatar-stack span{transition:translate .2s}
+  .site-header .brand-symbol{transition:rotate .3s}.site-header .brand:hover .brand-symbol{rotate:6deg}
+}
+@keyframes samra-arrive{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
+@keyframes samra-art-arrive{from{opacity:0;translate:0 20px;scale:.97}to{opacity:1;translate:none;scale:1}}
+@keyframes samra-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes samra-label{0%,100%{translate:0 0}50%{translate:0 5px}}
+@keyframes samra-twinkle{0%,100%{scale:1}50%{scale:.78;rotate:12deg}}
+@keyframes samra-doodle{from{rotate:-85deg;scale:.5}to{rotate:0deg;scale:1}}
+@keyframes samra-heart{0%,100%{scale:1}45%{scale:1.18}}
+@keyframes samra-podium{from{transform:scaleY(.3);opacity:.4}to{transform:scaleY(1);opacity:1}}
+@media(max-width:1050px){.site-header .main-nav{margin-inline-start:0;gap:17px;font-size:12px}}
+@media(max-width:760px){.hero-features-link{font-size:11px;margin-top:13px}.samra-motion .hero-note{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.samra-motion [data-reveal]{opacity:1!important;translate:none!important}.samra-motion .game-card:hover{transform:none}}

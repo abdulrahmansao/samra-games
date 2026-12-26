@@ -1,0 +1,35 @@
+// @vitest-environment node
+import {afterAll,beforeAll,expect,it,vi} from 'vitest';
+import {createPostgresHarness,type PostgresHarness} from './postgres-harness';
+import {Database} from '@/server/d1';
+import {upgradeStoredGameNames} from '@/server/game-name-upgrade';
+import {packBank,unpackBank} from '@/lib/bank-storage';
+import {readPlatform,CONTENT_VERSION} from '@/lib/store';
+import {seedData} from '@/lib/seed';
+const bridge=vi.hoisted(()=>({rpc:vi.fn()}));
+vi.mock('@/integrations/supabase/client.server',()=>({supabaseAdmin:{rpc:bridge.rpc}}));
+let harness:PostgresHarness;const db=new Database(),stamp='2026-11-12T00:00:00.000Z';
+beforeAll(async()=>{harness=await createPostgresHarness();bridge.rpc.mockImplementation(harness.rpc);},60_000);
+afterAll(async()=>{await harness?.close();});
+it('upgrades packed main and stored rooms/saves on Postgres, preserving active secrets, timestamps and immutable audio',async()=>{
+  const data=structuredClone(seedData);data.games.find(g=>g.engine==='jarimah')!.title='ليلة الجريمة';data.games.find(g=>g.engine==='quiz')!.title='سين جيم';
+  await db.prepare('INSERT INTO platform(id,owner_id,document,revision,updated_at,content_version,last_mutation,import_summary) VALUES(?,?,?,1,?,11,?,?)').bind('main',harness.ownerId,await packBank(data),stamp,'before','{}').run();
+  await db.prepare('INSERT INTO platform(id,owner_id,document,revision,updated_at,content_version,last_mutation,import_summary) VALUES(?,?,?,1,?,0,?,?)').bind('audio:'+ 'a'.repeat(64),harness.ownerId,'immutable-mp3-data',stamp,'','{}').run();
+  const state={game:'jarimah',title:'ليلة الجريمة',phase:'night',names:{seer:'الشيخ'},original:{p1:'drunk'},current:{p1:'drunk'},cast:['wolf','drunk'],deadline:1794512345000,players:[{id:'p1',name:'الشيخ'}],_display:{hash:'secret-screen-hash'}};
+  await db.prepare('INSERT INTO game_rooms(code,kind,host_id,title,state_json,seats_json,revision,created_at,updated_at) VALUES(?,?,?,?,?,?,1,?,?)').bind('736421','jarimah',harness.ownerId,state.title,JSON.stringify(state),'{}',stamp,stamp).run();
+  await db.prepare('INSERT INTO player_saves(owner_id,save_key,data,revision,mutation_id,title,game,finished,updated_at) VALUES(?,?,?,1,?,?,?,?,?)').bind(harness.ownerId,'samar-jarimah-test',JSON.stringify({controlledShared:true,night:{title:state.title,game:state}}),'before',state.title,'jarimah',0,stamp).run();
+  const result=await readPlatform();expect(CONTENT_VERSION).toBe(17);expect(result.revision).toBe(2);
+  expect(result.data.questions.slice(0,data.questions.length)).toEqual(data.questions);
+  expect(result.data.questions.length).toBeGreaterThan(data.questions.length);
+  expect(result.data.questions.slice(data.questions.length).every(q=>q.id.startsWith('community-20261113-'))).toBe(true);
+  expect(result.data.games.find(g=>g.engine==='jarimah')?.title).toBe('لغز منتصف الليل');
+  expect(await upgradeStoredGameNames(db)).toEqual({roomsUpdated:1,savesUpdated:1,conflicts:0});
+  expect(await upgradeStoredGameNames(db)).toEqual({roomsUpdated:0,savesUpdated:0,conflicts:0});
+  const room=await db.prepare('SELECT state_json,seats_json,updated_at,revision FROM game_rooms WHERE code=?').bind('736421').first<any>();
+  expect(room.updated_at).toBe(stamp);expect(room.revision).toBe(2);expect(room.seats_json).toBe('{}');
+  expect(JSON.parse(room.state_json)).toMatchObject({...state,title:'لغز منتصف الليل',names:{seer:'المحقّق'}});
+  const saved=await db.prepare('SELECT data FROM player_saves WHERE save_key=?').bind('samar-jarimah-test').first<string>('data');expect(JSON.parse(saved!).night.game.current).toEqual(state.current);
+  expect(await db.prepare('SELECT document FROM platform WHERE id=?').bind('audio:'+'a'.repeat(64)).first('document')).toBe('immutable-mp3-data');
+  const packed=await db.prepare('SELECT document FROM platform WHERE id=?').bind('main').first<string>('document');expect((await unpackBank(packed!)).questions).toEqual(result.data.questions);
+  const reread=await readPlatform();expect(reread.revision).toBe(2);expect(reread.data.questions).toEqual(result.data.questions);
+});

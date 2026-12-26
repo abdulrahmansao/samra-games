@@ -1,0 +1,32 @@
+.letters-buzzer {
+  --buzzer-wash: color-mix(in srgb,var(--buzzer-ink) 9%,var(--surface));
+  width:100%; display:flex; align-items:center; gap:.95rem; justify-content:start;
+  min-height:94px; text-align:start; padding:12px 15px; font:inherit; color:var(--text);
+  background:var(--buzzer-wash); border:1px solid color-mix(in srgb,var(--buzzer-ink) 30%,var(--line));
+  border-radius:17px; touch-action:manipulation; user-select:none;
+}
+.letters-game .letters-buzzer:disabled { opacity:1; cursor:default; }
+.letters-buzzer-cap {
+  --cap:color-mix(in srgb,var(--buzzer-ink) 44%,var(--muted));
+  isolation:isolate; display:grid; place-items:center; flex:none; width:54px; height:54px;
+  border-radius:50%; color:white;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--cap) 70%,white),var(--cap) 58%);
+  border:2px solid color-mix(in srgb,var(--cap) 60%,white);
+  box-shadow:0 3px 0 color-mix(in srgb,var(--cap) 62%,#151220),0 5px 0 color-mix(in srgb,var(--cap) 46%,var(--surface));
+}
+.letters-buzzer-copy {display:grid; gap:2px; min-width:0}
+.letters-buzzer-copy small,.letters-buzzer-copy>span {font-size:.76rem; line-height:1.45; color:var(--muted); overflow-wrap:anywhere}
+.letters-buzzer-copy b {font-size:1.08rem; line-height:1.45; overflow-wrap:anywhere}
+.letters-buzzer[data-state=ready] {border:2px solid var(--buzzer-ink);background:color-mix(in srgb,var(--buzzer-ink) 14%,var(--surface))}
+.letters-buzzer[data-state=ready] .letters-buzzer-cap,.letters-buzzer[data-state=claimed] .letters-buzzer-cap {--cap:var(--buzzer-ink)}
+.letters-buzzer[data-state=claimed] {border-color:var(--buzzer-ink)}
+.letters-buzzer[data-state=countdown] .letters-buzzer-cap {--cap:#8b631c}
+.letters-buzzer[data-state=blocked] .letters-buzzer-cap,.letters-buzzer[data-state=finished] .letters-buzzer-cap {--cap:var(--muted)}
+.letters-buzzer:focus-visible {outline:3px solid var(--buzzer-ink);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .letters-buzzer-cap {transition:transform .11s ease-out,box-shadow .11s ease-out}
+  .letters-buzzer:enabled:active .letters-buzzer-cap {transform:translateY(3px) scale(.95);box-shadow:0 1px 0 var(--buzzer-ink)}
+  .letters-buzzer[data-state=ready] .letters-buzzer-cap svg {animation:letters-buzzer-ring .46s ease-out 1}
+  @keyframes letters-buzzer-ring {18%,54% {transform:rotate(-12deg)} 36%,72% {transform:rotate(12deg)}}
+}
+@media(max-width:540px){.letters-buzzer{min-height:79px;padding:9px 11px;gap:.75rem}.letters-buzzer-cap{width:46px;height:46px}.letters-buzzer-copy b{font-size:1rem}}

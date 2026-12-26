@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793898688191,
+      "tag": "0000_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793910624106,
+      "tag": "0001_samra_account_email_roles_trial_preparation",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793914393355,
+      "tag": "0002_samra_signup_verification_purpose",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793915416278,
+      "tag": "0003_samra_admin_account_details_password_reset",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793998697516,
+      "tag": "0004_create_permanent_player_match_results",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794229963895,
+      "tag": "0005_prepare_streampay_server_only_stores",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794582949376,
+      "tag": "0006_prepare_marketing_coupons",
+      "breakpoints": true
+    }
+  ]
+}

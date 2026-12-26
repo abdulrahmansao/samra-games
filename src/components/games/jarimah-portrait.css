@@ -1,0 +1,67 @@
+.jr-portrait {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 11px;
+  color: #fff7e8;
+  background: radial-gradient(ellipse at 48% 30%, #49514a, #1b2927 78%);
+  box-shadow: inset 0 0 0 1px #e6cb9b38;
+}
+.jr-portrait > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.jr-portrait-fallback {position: absolute;top: 38%;left: 38%;width: 24%;height: 24%;color: #c6ad80}
+.jr-portrait-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 23% 8% 8%;
+  background: linear-gradient(0deg,#0e1111f5,#111410a8 38%,transparent);
+  text-align: center;
+  font-size: clamp(15px, 2vw, 21px);
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.jr-portrait--private {width: min(100%, 218px);margin: 4px auto 12px;box-shadow: 0 7px 21px #141e1824}
+.jr-portrait--thumb {width: 39px;height: 46px;aspect-ratio: auto;flex: none;border-radius: 7px}
+.jr-portrait--thumb img {object-position: center 8%}
+.jr-hero > .jr-hero-deck {
+  position: relative;
+  display: block;
+  width: min(35%, 312px);
+  height: clamp(145px, 18vw, 200px);
+  max-width: none;
+  flex: none;
+  margin-inline: 5px 12px;
+}
+.jr-hero-deck > .jr-portrait {
+  position: absolute;
+  left: 50%;
+  width: min(49%, 139px);
+  top: 2%;
+  border: 1px solid #d8c7a06b;
+  border-radius: 8px;
+  box-shadow: 0 8px 15px #10131166;
+}
+.jr-hero-deck .jr-portrait:nth-child(1) {transform: translate(-89%, 11%) rotate(-12deg)}
+.jr-hero-deck .jr-portrait:nth-child(2) {transform: translate(-9%, 11%) rotate(12deg)}
+.jr-hero-deck .jr-portrait:nth-child(3) {transform: translateX(-50%)}
+.jr-hero-deck .jr-portrait-name {font-size: clamp(11px, 1.35vw, 18px)}
+.jr-editor .jr-editor-role,.jr-outcome-person {display: flex;align-items: center;gap: 8px;overflow-wrap: anywhere}
+.jr-outcome-person {margin-bottom: 4px}
+.jr-role-card > .jr-portrait {margin-bottom: 9px}
+@media (max-width: 760px){
+  .jr-hero > .jr-hero-deck {width: 31%;height: clamp(82px, 24vw, 146px);margin-inline: 0 5px}
+  .jr-hero > div:first-child {max-width: 65%}
+  .jr-hero-deck > .jr-portrait {width: 53%;border-radius: 5px}
+  .jr-hero-deck .jr-portrait-name {font-size: 9px}
+}

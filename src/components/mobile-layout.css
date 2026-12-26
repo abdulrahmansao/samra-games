@@ -1,0 +1,235 @@
+/* Presentation-only mobile overrides. Desktop and game state remain untouched. */
+@media (max-width: 760px) {
+  .platform, .support-page, .game-landing { min-width: 0; }
+  .platform .header-inner, .support-header, .gl-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .platform .site-header { height: auto; min-height: 54px; }
+  .platform .header-inner { min-height: 54px; padding-block: 6px; }
+  .platform .brand, .support-header .brand, .gl-header .brand { min-width: 0; gap: 6px; }
+  .platform .brand-copy, .support-header .brand-copy, .gl-header .brand-copy { min-width: 0; }
+  .platform .brand-copy b, .support-header .brand-copy b, .gl-header .brand-copy b {
+    font-size: 17px; letter-spacing: 0; line-height: 1.25; overflow-wrap: anywhere;
+  }
+  .platform .brand-copy small { font-size: 10px; }
+  .platform .brand-symbol, .support-header .brand-symbol, .gl-header .brand-symbol {
+    width: 26px; height: 26px; flex: 0 0 26px;
+  }
+  .platform .brand-symbol img, .support-header .brand-symbol img, .gl-header .brand-symbol img { width: 100%; height: 100%; }
+  .platform .header-actions { gap: 4px; flex-shrink: 0; }
+  .platform .header-actions .icon-button { width: 36px; height: 36px; }
+  .platform .account-toggle { height: 36px; padding-inline: 6px; gap: 3px; font-size: 12px; }
+  .platform .account-toggle > svg:last-child { display: none; }
+  .platform .player-pop { max-width: calc(100vw - 24px); }
+
+  .site-announcement .announcement-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 34px;
+    gap: 1px 6px; padding: 4px 10px;
+  }
+  .site-announcement .announcement-inner > svg { display: none; }
+  .site-announcement .announcement-inner > p {
+    grid-column: 1 / 3; min-width: 0; font-size: 10.5px; line-height: 1.5;
+  }
+  .site-announcement .announcement-close { grid-column: 3; grid-row: 1; width: 34px; min-height: 36px; order: initial; }
+  .site-announcement .announcement-code { grid-column: 2; grid-row: 2; padding: 2px 8px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 11px; }
+  .site-announcement .announcement-link { grid-column: 1; grid-row: 2; justify-self: start; padding: 2px 0; min-width: 0; font-size: 10.5px; }
+  .site-announcement .announcement-status { grid-column: 1 / -1; font-size: 10.5px; }
+
+  .platform .home-experience { padding-inline: 12px; }
+  .platform .home-experience .hero { padding: 14px 14px 12px; gap: 12px; }
+  .platform .home-experience .hero-copy { min-width: 0; width: 100%; }
+  .platform .home-experience .hero h1 {
+    font-size: clamp(24px, 1.75rem, 28px); line-height: 1.35; letter-spacing: 0;
+    width: 100%; margin-block: 8px 6px; overflow-wrap: anywhere;
+  }
+  .platform .home-experience .hero-doodle { font-size: 19px; margin-inline-start: 4px; }
+  .platform .home-experience .hero-copy > p { font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+  .platform .home-experience .eyebrow { font-size: 10.5px; max-width: 100%; padding: 4px 10px; }
+  .platform .home-experience .hero-buttons {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%; gap: 8px; margin-top: 12px;
+  }
+  .platform .home-experience .hero-buttons .button { min-width: 0; min-height: 44px; padding: 8px 6px; font-size: 12px; }
+  .platform .home-experience .hero-help-links { display: grid; width: 100%; gap: 0; margin-top: 8px; }
+  .platform .home-experience .hero-help-links .hero-features-link,
+  .platform .home-experience .hero-help-links .promo-play {
+    display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+    min-height: 38px; margin: 0; padding: 4px 0;
+    font-size: 12px; border: 0; border-radius: 0;
+  }
+  .platform .home-experience .hero-help-links .promo-play-icon { width: 22px; height: 22px; flex-shrink: 0; }
+  .platform .home-experience .hero-help-links .promo-play-icon::after { display: none; }
+
+  /* Four independent cards, not a scaled desktop collage. Labels get their own rows. */
+  .platform .home-experience .hero-visual:not(.custom-hero-visual) {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px;
+    height: auto; width: 100%; max-width: 320px; margin: 0 auto;
+    animation: none; min-width: 0;
+  }
+  .platform .home-experience .hero-visual .hero-disc {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px; width: 100%; height: auto; padding: 0;
+    scale: 1 !important; transform: none; translate: none; animation: none !important;
+    background: transparent; border: 0; border-radius: 0;
+  }
+  .platform .home-experience .hero-visual .hero-tile {
+    position: relative; inset: auto; width: 100%; height: 86px;
+    transform: none; translate: none; animation: none !important; border-radius: 14px;
+    min-width: 0; gap: 2px; padding: 7px 4px;
+  }
+  .platform .home-experience .hero-visual .tile-h b, .platform .home-experience .hero-visual .tile-q b { font-size: 36px; line-height: 1.1; }
+  .platform .home-experience .hero-visual .tile-q b span { font-size: 24px; }
+  .platform .home-experience .hero-visual .hero-tile > span { font-size: 10.5px; text-align: center; line-height: 1.4; }
+  .platform .home-experience .hero-visual .mask { width: 56px; height: 30px; gap: 7px; }
+  .platform .home-experience .hero-visual .mask i { width: 14px; height: 8px; }
+  .platform .home-experience .hero-visual .floating-label {
+    position: static; inset: auto; transform: none; translate: none; animation: none;
+    justify-self: center; max-width: 100%; padding: 4px 9px; min-width: 0; font-size: 11px;
+  }
+  .platform .home-experience .hero-visual .fl-bottom { justify-self: stretch; justify-content: center; margin-top: 0; }
+  .platform .home-experience .hero-visual .floating-label > div { min-width: 0; overflow-wrap: anywhere; }
+  .platform .home-experience .hero-visual .hero-grid,
+  .platform .home-experience .hero-visual .visual-star,
+  .platform .home-experience .hero-visual .visual-ring { display: none; }
+
+  .platform .home-experience .section-top > div, .platform .home-experience .game-card-title h3 { min-width: 0; }
+  .platform .home-experience .section-top h2 { font-size: 24px; letter-spacing: 0; overflow-wrap: anywhere; }
+  .platform .home-experience .game-card-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .platform .home-experience .card-body h3 { font-size: 22px; letter-spacing: 0; overflow-wrap: anywhere; }
+  .platform .home-experience .letters-art .art-pill { bottom: 48px; max-width: calc(100% - 24px); font-size: 8px; }
+  .platform .home-experience .letters-art .mini-honeycomb { top: 44%; transform: translate(-50%, -50%) rotate(-9deg) scale(.8); }
+  .platform .home-experience .cast-note, .platform .home-experience .hive-cover-mark { bottom: 50px; }
+  .platform .home-experience .filter-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding: 0; }
+  .platform .home-experience .filter-chips button { min-width: 0; white-space: normal; padding-inline: 6px; }
+  .platform .home-experience .home-start-step { padding: 16px 14px; gap: 12px; }
+  .platform .home-experience .home-start-step > div { min-width: 0; }
+  .platform .home-experience .home-start-step h2 { font-size: 15px; letter-spacing: 0; }
+  .platform .home-experience .home-start-art { flex: 0 0 52px; width: 52px; }
+  .platform .home-experience .sf-grid { grid-template-columns: minmax(0, 1fr); }
+  .platform .home-experience .sf-screen { grid-column: auto; }
+  .platform .home-experience .sf-card h3, .platform .home-experience .sf-heading h2 { letter-spacing: 0; }
+  .platform .home-experience .sf-screen h3 { font-size: 28px; }
+  .platform .home-experience .sf-card:not(.sf-screen) { padding: 22px; }
+  .platform .home-experience .sf-podium-art > i { inset-inline: 140px auto; }
+  .platform .home-experience .home-idea h2, .platform .home-experience .home-faq h2 { font-size: 28px; letter-spacing: 0; overflow-wrap: anywhere; }
+  .platform .home-experience .home-idea-details > summary { gap: 12px; font-size: 14px; padding-inline: 12px; }
+  .platform .home-experience .gather-banner > div:nth-child(2) { min-width: 0; }
+
+  .platform .mobile-nav {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  .platform .mobile-nav button { min-width: 0; padding: 4px 2px; min-height: 46px; font-size: 10px; }
+  .platform:has(.mobile-nav) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .platform:has(.mobile-nav) .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .platform .session-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .platform .session-card > div, .platform .session-card > span, .platform .session-heading > div { min-width: 0; }
+  .platform .session-card b, .platform .session-card small { overflow-wrap: anywhere; }
+  .platform .session-icon { flex: 0 0 44px; }
+  .platform .join-card { padding-inline: 18px; }
+  .platform .join-card h1, .platform .sessions-page h1 { font-size: 27px; }
+  .platform .modal-overlay { padding: 12px; }
+  .promo-dialog video { max-height: calc(100dvh - 80px); }
+
+  .support-main, .gl-main { min-width: 0; }
+  .support-hero > div, .support-contact-links a > div, .gl-section-heading > div { min-width: 0; }
+  .support-hero { grid-template-columns: minmax(0, 1fr); }
+  .support-hero .support-art { display: none; }
+  .support-hero h1, .gl-hero h1 { font-size: 32px; letter-spacing: 0; overflow-wrap: anywhere; }
+  .support-options, .support-form-pair { grid-template-columns: minmax(0, 1fr); }
+  .support-contact-links a, .support-policy-copy { overflow-wrap: anywhere; }
+  .support-back, .gl-back { flex-shrink: 0; font-size: 11px; padding-inline: 8px; }
+  .gl-hero-copy .gl-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .gl-hero-copy .gl-actions .button { min-width: 0; }
+  .game-landing .gl-hero { grid-template-columns: minmax(0, 1fr); }
+  .game-landing .gl-hero-art { min-width: 0; max-width: 100%; }
+  .gl-related-title h3 { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .platform .home-experience .hero-buttons { grid-template-columns: minmax(0, 1fr); }
+  .platform .account-toggle > span { display: none; }
+  .platform .account-toggle { width: 40px; justify-content: center; }
+  .platform .home-experience .hero h1 { font-size: clamp(23px, 1.625rem, 26px); }
+  .platform .home-experience .hero-visual .hero-tile { height: 80px; }
+}
+
+/* Deliberately higher specificity than component sheets loaded after global CSS. */
+@media (max-width: 760px) {
+  .platform .site-header { height: 56px; min-height: 56px; }
+  .platform .site-header .header-inner { height: 56px; min-height: 56px; padding: 6px 10px; gap: 8px; }
+  .platform .site-header .brand-copy b { font-size: 17px; line-height: 1.3; white-space: nowrap; letter-spacing: 0; }
+  .platform .site-header .brand-caption { display: none; }
+  .platform .site-header .brand-symbol { width: 28px; height: 28px; flex-basis: 28px; }
+  .platform .site-header .header-actions { gap: 2px; }
+  .platform .site-header :is(.icon-button,.account-toggle) { width: 44px; height: 44px; padding: 0; justify-content: center; border: 0; border-radius: 8px; background: transparent; }
+  .platform .site-header .account-toggle > span, .platform .site-header .account-toggle > svg:last-child { display: none; }
+  .platform .site-header :is(.icon-button,.account-toggle):hover { background: var(--soft); }
+  .platform .site-header .player-pop { inset-inline-end: 0; inset-inline-start: auto; top: calc(100% + 6px); border-radius: 8px; }
+
+  .platform .site-announcement .announcement-inner { grid-template-columns: minmax(0,1fr) auto auto; min-height: 48px; padding: 4px 8px; gap: 0 4px; }
+  .platform .site-announcement .announcement-inner > p { grid-column: 1; grid-row: 1; min-width: 0; font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .platform .site-announcement.announcement-expanded .announcement-inner > p { display: block; overflow: visible; grid-column: 1 / -1; grid-row: 2; padding-block: 6px; white-space: pre-wrap; }
+  .platform .site-announcement .announcement-details { display: inline-flex; grid-column: 2; grid-row: 1; padding: 0 4px; height: 40px; min-height: 40px; font-size: 12px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .platform .site-announcement .announcement-close { grid-column: 3; grid-row: 1; width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 8px; }
+  .platform .site-announcement .announcement-code { grid-column: 1; grid-row: 3; justify-self: start; min-height: 40px; height: auto; padding: 4px 10px; font-size: 13px; border-radius: 6px; }
+  .platform .site-announcement .announcement-link { grid-column: 2 / 4; grid-row: 3; justify-self: end; min-height: 40px; padding: 4px 6px; font-size: 12px; white-space: normal; }
+  .platform .site-announcement:not(.announcement-expanded) :is(.announcement-code,.announcement-link) { display: none; }
+  .platform .site-announcement .announcement-status { grid-row: 4; font-size: 12px; }
+
+  .platform .home-experience { position: relative; padding-top: 10px; }
+  .platform .home-experience .home-motion-tools { position: absolute; top: 16px; inset-inline-end: 18px; z-index: 2; padding: 0; min-height: 40px; }
+  .platform .home-experience .home-motion-tools button { width: 40px; height: 40px; padding: 0; justify-content: center; color: var(--home-body); }
+  .platform .home-experience .home-motion-tools button span { display: none; }
+  .platform .home-experience .hero { min-height: 0; padding: 12px 14px 16px; border: 1px solid var(--line); border-radius: 8px; box-shadow: none; background: var(--soft); gap: 0; }
+  .platform .home-experience .hero::before { display: none; }
+  .platform .home-experience .eyebrow { margin-inline-end: 34px; max-width: calc(100% - 34px); border: 0; padding: 4px 0; background: transparent; font-size: 12px; min-height: 32px; }
+  .platform .home-experience .hero h1 { font-size: clamp(26px,1.75rem,30px); line-height: 1.3; margin: 10px 0 8px; }
+  .platform .home-experience .hero-copy > p { font-size: 14px; line-height: 1.7; }
+  .platform .home-experience .hero-doodle { display: none; }
+  .platform .home-experience .hero-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 16px; }
+  .platform .home-experience .hero .hero-buttons .button { min-height: 44px; height: auto; padding: 10px 6px; font-size: 13px; border-width: 1px; border-radius: 8px; box-shadow: none; }
+  .platform .home-experience .hero-help-links { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 10px; max-width: none; }
+  .platform .home-experience .hero-help-links .home-help-button { min-height: 48px; padding: 6px 8px; gap: 8px; margin: 0; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; justify-content: flex-start; }
+  .platform .home-experience .hero-help-links .home-help-icon { width: 28px; height: 28px; flex-basis: 28px; }
+  .platform .home-experience .hero-visual:not(.custom-hero-visual) { display: none; }
+  /* Separate from the desktop collage: no hero-tile animation resets apply here. */
+  .platform .home-experience .mobile-game-stack { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; gap: 10px; padding: 6px 3px; margin-top: 14px; min-width: 0; }
+  .platform .home-experience .mobile-game-float { min-width: 0; height: 82px; transform: rotate(-1deg); }
+  .platform .home-experience .mobile-game-float:nth-child(2n) { transform: rotate(1deg); }
+  .platform .home-experience .mobile-game-link { display: flex; flex-direction: column; gap: 3px; width: 100%; height: 100%; padding: 6px; border: 0; border-radius: 8px; background: var(--mobile-tile-bg); color: var(--mobile-tile-ink); box-shadow: var(--mobile-tile-shadow); white-space: normal; }
+  .platform .home-experience .mobile-game-letters { --mobile-tile-bg: var(--home-mint); --mobile-tile-ink: var(--mobile-mint-ink); }
+  .platform .home-experience .mobile-game-quiz { --mobile-tile-bg: var(--primary); --mobile-tile-ink: var(--mobile-purple-ink); }
+  .platform .home-experience .mobile-game-crime { --mobile-tile-bg: var(--mobile-night); --mobile-tile-ink: var(--home-mint); }
+  .platform .home-experience .mobile-game-words { --mobile-tile-bg: var(--home-honey); --mobile-tile-ink: var(--mobile-honey-ink); }
+  .platform .home-experience .mobile-game-art { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; }
+  .platform .home-experience .mobile-game-art > svg { width: 44px; height: 44px; }
+  .platform .home-experience .mobile-letter { fill: var(--mobile-tile-bg); font-family: Thmanyah,Arial,sans-serif; font-weight: 900; font-size: 32px; }
+  .platform .home-experience .mobile-mask-eyes { fill: var(--mobile-night); }
+  .platform .home-experience .mobile-word-art { display: flex; position: relative; width: 44px; height: 44px; }
+  .platform .home-experience .mobile-word-art svg:first-child { width: 38px; height: 40px; }
+  .platform .home-experience .mobile-word-art svg:last-child { position: absolute; width: 22px; height: 22px; inset-inline-end: -3px; bottom: 0; background: var(--mobile-tile-bg); border-radius: 4px; }
+  .platform .home-experience .mobile-game-name { font-size: 13px; font-weight: 700; line-height: 1.5; letter-spacing: 0; max-width: 100%; }
+  .platform .home-experience .mobile-game-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .platform .home-experience[data-motion=on] .mobile-game-stack[data-ambient=visible] .mobile-game-float { animation: mobile-game-sway 5.2s ease-in-out infinite; }
+    .platform .home-experience[data-motion=on] .mobile-game-stack[data-ambient=visible] .mobile-game-float:nth-child(2) { animation-duration: 5.9s; animation-delay: -2.1s; animation-direction: reverse; }
+    .platform .home-experience[data-motion=on] .mobile-game-stack[data-ambient=visible] .mobile-game-float:nth-child(3) { animation-duration: 6.3s; animation-delay: -3.7s; }
+    .platform .home-experience[data-motion=on] .mobile-game-stack[data-ambient=visible] .mobile-game-float:nth-child(4) { animation-duration: 5.6s; animation-delay: -1.4s; animation-direction: reverse; }
+    .platform .home-experience[data-motion=on] .mobile-game-link { transition: transform .18s ease; }
+    .platform .home-experience[data-motion=on] .mobile-game-link:hover { transform: translateY(-2px); }
+    .platform .home-experience[data-motion=on] .mobile-game-link:active { transform: scale(.96); }
+  }
+  .platform .home-experience .home-start { padding-top: 16px; }
+  .platform .home-experience .home-start ol { gap: 8px; }
+  .platform .home-experience .home-start-step { border: 1px solid var(--line); border-radius: 8px; box-shadow: none; padding: 10px 12px; }
+  .platform .home-experience .home-start-art { height: 48px; }
+  .platform .home-experience .feature-strip { margin-top: 14px; padding-block: 10px; gap: 8px; }
+  .platform .home-experience .games-section { padding-top: 18px; }
+  .platform .home-experience .game-card { border-width: 1px; border-color: var(--line); border-radius: 8px; box-shadow: none; }
+  .platform .home-experience .card-art-wrap { border-bottom-width: 1px; }
+}
+@keyframes mobile-game-sway { 0%,100% { transform: translateY(1px) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }

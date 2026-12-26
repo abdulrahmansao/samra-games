@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+
+# Session, display and checkout pages use noindex; allow crawling so it can be read.
+Sitemap: https://samra.example/sitemap.xml

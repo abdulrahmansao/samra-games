@@ -1,0 +1,50 @@
+[
+  {
+    "id": "community-20261113-sample-1",
+    "game": "live",
+    "categoryId": "general",
+    "difficulty": "easy",
+    "question": "مع فريقين يضم كل منهما أربعة لاعبين، كم لاعبًا في الجولة؟",
+    "answer": "ثمانية",
+    "enabled": true,
+    "source": "مثال تعليمي من سمرة",
+    "options": [
+      "ستة",
+      "سبعة",
+      "ثمانية",
+      "تسعة"
+    ]
+  },
+  {
+    "id": "community-20261113-sample-2",
+    "game": "live",
+    "categoryId": "general",
+    "difficulty": "easy",
+    "question": "لو فزت بجولتين من خمس جولات، فكم جولة لم تفز بها؟",
+    "answer": "ثلاث",
+    "enabled": true,
+    "source": "مثال تعليمي من سمرة",
+    "options": [
+      "اثنتان",
+      "ثلاث",
+      "أربع",
+      "خمس"
+    ]
+  },
+  {
+    "id": "community-20261113-sample-3",
+    "game": "live",
+    "categoryId": "general",
+    "difficulty": "easy",
+    "question": "أي عدد من النقاط يجعل مجموع ١٥ و١٥ يتضاعف؟",
+    "answer": "٣٠",
+    "enabled": true,
+    "source": "مثال تعليمي من سمرة",
+    "options": [
+      "١٥",
+      "٢٠",
+      "٢٥",
+      "٣٠"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+.letters-turn-status {
+  display:flex;align-items:center;gap:10px;padding:12px 14px;margin:12px 0;
+  border:1px solid color-mix(in srgb,var(--primary) 38%,var(--line));border-radius:14px;
+  background:var(--soft);color:var(--text);line-height:1.5;
+}
+.letters-turn-status>svg,.letters-turn-status strong {color:var(--primary)}
+.letters-turn-status strong {display:block;font-size:1rem}
+.letters-turn-status p {margin:2px 0 0;font-size:.83rem}
+.letters-turn-status time {font-size:1.13rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;
+  margin-inline-start:auto;padding:3px 8px;min-width:3.5em;text-align:center;background:var(--surface);border-radius:8px}
+.letters-turn-status[data-stage=answer] {background:color-mix(in srgb,var(--mint) 25%,var(--surface));border-color:color-mix(in srgb,var(--mint) 68%,var(--line))}
+.letters-turn-status[data-stage=answer]>svg,.letters-turn-status[data-stage=answer] strong {color:var(--text)}

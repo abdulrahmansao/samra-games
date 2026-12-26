@@ -1,0 +1,6 @@
+.brand-copy .brand-caption{display:flex;align-items:center;gap:7px;margin-top:5px;line-height:1.25}
+.brand-caption .brand-beta{display:inline-flex;align-items:center;flex:none;gap:4px;padding:3px 7px;border:1px solid color-mix(in srgb,var(--primary) 24%,var(--line));border-radius:6px;background:var(--soft);color:var(--primary);font:700 9px/1 Arial,sans-serif;letter-spacing:.6px}
+.brand-beta:before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}
+.brand-copy .brand-caption small{margin:0;font-size:10px}
+html[data-theme=dark] .brand-beta{color:#c4b0f1}
+@media(max-width:760px){.brand-copy .brand-caption small{display:none}.brand-caption .brand-beta{font-size:8px;padding:3px 6px}.brand-copy .brand-caption{margin-top:3px}}

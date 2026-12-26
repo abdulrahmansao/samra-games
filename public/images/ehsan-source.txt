@@ -1,0 +1,4 @@
+Ehsan official Arabic logo, downloaded unchanged on 2026-11-05.
+Official visual identity page: https://cdn.ehsan.sa/mediacenter/visualidentity
+Official asset: https://cdn.ehsan.sa/ehsan-ui/images/Ehsan-Logo-ar.svg
+SHA-256: e27b8efbda5598534bbf0b7abb9ff88685ddc39b51bfb8ff9c4c6f3bf34dc2e4

@@ -1,0 +1,442 @@
+[
+  {
+    "id": "guess-messi",
+    "label": "ليونيل ميسي",
+    "imageUrl": "/guess/messi.webp",
+    "author": "Кирилл Венедиктов",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_in_2018.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-ronaldo",
+    "label": "كريستيانو رونالدو",
+    "imageUrl": "/guess/ronaldo.webp",
+    "author": "Анна Нэсси",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_2018.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-benzema",
+    "label": "كريم بنزيما",
+    "imageUrl": "/guess/benzema.webp",
+    "author": "Антон Зайцев",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Karim_Benzema_2018.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-salah",
+    "label": "محمد صلاح",
+    "imageUrl": "/guess/salah.webp",
+    "author": "Анна Нэсси",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_2018.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-dawsari",
+    "label": "سالم الدوسري",
+    "imageUrl": "/guess/dawsari.webp",
+    "author": "Светлана Бекетова",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Salem_Al-Dawsari_2018.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-neymar",
+    "label": "نيمار",
+    "imageUrl": "/guess/neymar.webp",
+    "author": "Balkan Photos",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Neymar_2018_(cropped).jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-mbappe",
+    "label": "كيليان مبابي",
+    "imageUrl": "/guess/mbappe.webp",
+    "author": "Антон Зайцев",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_2018.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-modric",
+    "label": "لوكا مودريتش",
+    "imageUrl": "/guess/modric.webp",
+    "author": "Светлана Бекетова",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Luka_Modri%C4%87_in_2018.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-mane",
+    "label": "ساديو ماني",
+    "imageUrl": "/guess/mane.webp",
+    "author": "Екатерина Лаут",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Sadio_Man%C3%A9_Senegal.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-mahrez",
+    "label": "رياض محرز",
+    "imageUrl": "/guess/mahrez.webp",
+    "author": "Ben Sutherland from Crystal Palace, London, UK",
+    "license": "https://creativecommons.org/licenses/by/2.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Riyad_Mahrez.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-haaland",
+    "label": "إيرلينغ هالاند",
+    "imageUrl": "/guess/haaland.webp",
+    "author": "Jacek Stanislawek",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_2023.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-kante",
+    "label": "نغولو كانتي",
+    "imageUrl": "/guess/kante.webp",
+    "author": "Кирилл Венедиктов",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:N%27Golo_Kant%C3%A9_(cropped).jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-cat",
+    "label": "قطة",
+    "imageUrl": "/guess/cat.webp",
+    "author": "The Roving Rokibul",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Domestic_cat_portrait.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-lion",
+    "label": "أسد",
+    "imageUrl": "/guess/lion.webp",
+    "author": "Eric Kilby from Somerville, MA, USA",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Lion_Portrait_(21473799011).jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-giraffe",
+    "label": "زرافة",
+    "imageUrl": "/guess/giraffe.webp",
+    "author": "Laszlo1801",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Girafe,_portrait.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-elephant",
+    "label": "فيل",
+    "imageUrl": "/guess/elephant.webp",
+    "author": "Laszlo1801",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:El%C3%A9phant_portrait.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-eagle",
+    "label": "عقاب أصلع",
+    "imageUrl": "/guess/eagle.webp",
+    "author": "Saffron Blaze",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_Portrait.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-penguin",
+    "label": "بطريق",
+    "imageUrl": "/guess/penguin.webp",
+    "author": "Mark Dickson",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:King_Penguin_portrait.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-camel",
+    "label": "جمل",
+    "imageUrl": "/guess/camel.webp",
+    "author": "S. Taheri",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Camel_portrait.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-camera",
+    "label": "كاميرا",
+    "imageUrl": "/guess/camera.webp",
+    "author": "Vera de Kok",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Canon_EOS_250D_2.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-chair",
+    "label": "كرسي",
+    "imageUrl": "/guess/chair.webp",
+    "author": "Antonio Borrillo",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Chair.JPG",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-key",
+    "label": "مفتاح",
+    "imageUrl": "/guess/key.webp",
+    "author": "Evan-Amos",
+    "license": "Public domain — released by the photographer",
+    "source": "https://commons.wikimedia.org/wiki/File:Standard-lock-key.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-headphones",
+    "label": "سماعات رأس",
+    "imageUrl": "/guess/headphones.webp",
+    "author": "Maomaoox",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:JLab_Studio_Black_Headphones.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-umbrella",
+    "label": "مظلة",
+    "imageUrl": "/guess/umbrella.webp",
+    "author": "Kritzolina",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Folding_umbrella_01.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-bicycle",
+    "label": "دراجة",
+    "imageUrl": "/guess/bicycle.webp",
+    "author": "Notwist",
+    "license": "Public domain — released by the photographer",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Bicycle.JPG",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-teapot",
+    "label": "إبريق شاي",
+    "imageUrl": "/guess/teapot.webp",
+    "author": "Atcrafts",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Cast_iron_teapot.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-clock",
+    "label": "ساعة",
+    "imageUrl": "/guess/clock.webp",
+    "author": "Wilfredor",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Clock.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-pizza",
+    "label": "بيتزا",
+    "imageUrl": "/guess/pizza.webp",
+    "author": "SIG SG 510",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:PizzaMargherita.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-burger",
+    "label": "برغر",
+    "imageUrl": "/guess/burger.webp",
+    "author": "Minaxibose1992",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Burger.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-sushi",
+    "label": "سوشي",
+    "imageUrl": "/guess/sushi.webp",
+    "author": "Quahogian at English Wikipedia",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Plate_of_Sushi.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-pancakes",
+    "label": "بان كيك",
+    "imageUrl": "/guess/pancakes.webp",
+    "author": "No machine-readable author provided. Dbenbenn assumed (based on copyright claims).",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pancakes.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-icecream",
+    "label": "آيس كريم",
+    "imageUrl": "/guess/icecream.webp",
+    "author": "D. Sharon Pruitt from Hill Air Force Base, Utah, USA",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ice_cream_cone.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-croissant",
+    "label": "كرواسون",
+    "imageUrl": "/guess/croissant.webp",
+    "author": "Dr. Manavpreet Kaur",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissants_1.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-apple",
+    "label": "تفاح",
+    "imageUrl": "/guess/apple.webp",
+    "author": "Hajia Hijjah",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_fruits.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-watermelon",
+    "label": "بطيخ",
+    "imageUrl": "/guess/watermelon.webp",
+    "author": "Waran R Samay",
+    "license": "https://creativecommons.org/licenses/by/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Watermelon_fruit_image.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-horse",
+    "label": "حصان",
+    "imageUrl": "/guess/horse.webp",
+    "author": "Saffron Blaze",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:White_horse_portrait.jpg",
+    "changes": "Resized and converted to WebP. Messi and Ronaldo also appear in /guides/guess.mp4.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-place-eiffel",
+    "label": "برج إيفل",
+    "imageUrl": "/guess/place-eiffel.webp",
+    "author": "TheDigitalArtist",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Eiffel_tower_paris_france.jpg",
+    "changes": "Resized and converted to WebP.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-place-taj",
+    "label": "تاج محل",
+    "imageUrl": "/guess/place-taj.webp",
+    "author": "Marsmux",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_frontal.jpg",
+    "changes": "Resized and converted to WebP.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-place-kingdom",
+    "label": "برج المملكة",
+    "imageUrl": "/guess/place-kingdom.webp",
+    "author": "Hamza A. Durrani",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kingdom_Centre_Riyadh_2024.jpeg",
+    "changes": "Resized and converted to WebP.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-place-burj",
+    "label": "برج خليفة",
+    "imageUrl": "/guess/place-burj.webp",
+    "author": "Meandmybrix",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Image.jpg",
+    "changes": "Resized and converted to WebP.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-place-pyramid",
+    "label": "الهرم الأكبر",
+    "imageUrl": "/guess/place-pyramid.webp",
+    "author": "Ireneusz Jerzy Borysiewicz",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_Giza.jpg",
+    "changes": "Resized and converted to WebP.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-place-petra",
+    "label": "البتراء",
+    "imageUrl": "/guess/place-petra.webp",
+    "author": "Imam Khairul Annas",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Al-Khazneh,_Petra.jpg",
+    "changes": "Resized and converted to WebP.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-place-liberty",
+    "label": "تمثال الحرية",
+    "imageUrl": "/guess/place-liberty.webp",
+    "author": "Daniel Schwen",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_frontal.jpg",
+    "changes": "Resized and converted to WebP.",
+    "reuse": "Image retains the licence linked above."
+  },
+  {
+    "id": "guess-place-colosseum",
+    "label": "الكولوسيوم",
+    "imageUrl": "/guess/place-colosseum.webp",
+    "author": "VeronikaGajer",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome.jpg",
+    "changes": "Resized and converted to WebP.",
+    "reuse": "Image retains the licence linked above."
+  }
+]

@@ -1,0 +1,4 @@
+import {AccountError,accountFailure,getPrincipal,jsonResponse,limitRequest,readSmallJson,requireSameSite} from '@/lib/accounts';
+import {getMarketingAdmin,mutateMarketingAdmin} from '../marketing';
+export async function GET(request:Request){try{const actor=await getPrincipal(request);if(!actor)throw new AccountError(401,'سجّل الدخول أولًا.');await limitRequest(request,'marketing-admin-read',180,actor.id);return jsonResponse(await getMarketingAdmin(actor,new URL(request.url)));}catch(error){return accountFailure(error);}}
+export async function POST(request:Request){try{requireSameSite(request);const actor=await getPrincipal(request);if(!actor)throw new AccountError(401,'سجّل الدخول أولًا.');await limitRequest(request,'marketing-admin-write',60,actor.id);return jsonResponse(await mutateMarketingAdmin(actor,await readSmallJson(request,8192)));}catch(error){return accountFailure(error);}}
